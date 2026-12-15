@@ -140,11 +140,15 @@ fun containerHeight(rows: Int, titled: Boolean): Float =
 object VanillaTextures {
     private val LOGGER = LoggerFactory.getLogger("EvergreenHUD/Vanilla Textures")
 
-    //? if > 1.8.9 {
+    //? if >= 1.21.2 {
     private val HOTBAR = ResourceLocation.withDefaultNamespace("textures/gui/sprites/hud/hotbar.png")
     private val GENERIC_54 = ResourceLocation.withDefaultNamespace("textures/gui/container/generic_54.png")
     private val SHULKER_BOX = ResourceLocation.withDefaultNamespace("textures/gui/container/shulker_box.png")
-    //?} else {
+    //?} elif > 1.8.9 {
+    /*private val HOTBAR = ResourceLocation("minecraft", "textures/gui/sprites/hud/hotbar.png")
+    private val GENERIC_54 = ResourceLocation("minecraft", "textures/gui/container/generic_54.png")
+    private val SHULKER_BOX = ResourceLocation("minecraft", "textures/gui/container/shulker_box.png")
+    *///?} else {
     /*private val HOTBAR = NamespacedIdentifiers.from("minecraft", "textures/gui/widgets.png")
     private val GENERIC_54 = NamespacedIdentifiers.from("minecraft", "textures/gui/container/generic_54.png")
     *///?}

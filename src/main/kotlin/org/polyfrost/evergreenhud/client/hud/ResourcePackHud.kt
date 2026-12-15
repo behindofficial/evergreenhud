@@ -71,9 +71,11 @@ class ResourcePackHud : Hud(
 
         private const val FABRIC_SOURCE_KEY = "pack.source.fabricmod"
 
-        //? if > 1.8.9 {
+        //? if >= 1.21.2 {
         private val DEFAULT_ICON = ResourceLocation.withDefaultNamespace("textures/misc/unknown_pack.png")
-        //?} else
+        //?} elif > 1.8.9 {
+        /*private val DEFAULT_ICON = ResourceLocation("minecraft", "textures/misc/unknown_pack.png")
+        *///?} else
         //private val DEFAULT_ICON = NamespacedIdentifiers.from("minecraft", "textures/misc/unknown_pack.png")
 
         private val iconCache = HashMap<String, PolyBitmap>()

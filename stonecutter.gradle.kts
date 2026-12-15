@@ -38,11 +38,10 @@ stonecutter parameters {
             replace("com.mojang.renderpearl.api.GpuFormat", "com.mojang.blaze3d.GpuFormat")
         }
 
-        // ResourceLocation factory helpers only exist from 1.21.2; older versions use constructors
+        // fromNamespaceAndPath only exists from 1.21.2; older versions use the constructor
+        // (withDefaultNamespace sites are branched in-source: two swaps cannot share one target)
         string(eval(current.version, "< 1.21.2", "> 1.8.9")) {
-            replace("ResourceLocation.withDefaultNamespace(", "ResourceLocation(")
             replace("ResourceLocation.fromNamespaceAndPath(", "ResourceLocation(")
-            replace("Identifier.withDefaultNamespace(", "Identifier(")
             replace("Identifier.fromNamespaceAndPath(", "Identifier(")
         }
 
