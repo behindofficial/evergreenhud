@@ -39,6 +39,8 @@ base.archivesName = modid
 val requiredJava: JavaVersion = when {
     sc.current.parsed >= "26.1" -> JavaVersion.VERSION_25
     sc.current.parsed >= "1.20.5" -> JavaVersion.VERSION_21
+    // 1.20.4 normally targets 17, but OneConfig's design-ui is Java 21 bytecode
+    sc.current.parsed >= "1.20.4" && sc.current.parsed < "1.20.5" -> JavaVersion.VERSION_21
     sc.current.parsed >= "1.18" -> JavaVersion.VERSION_17
     sc.current.parsed >= "1.17" -> JavaVersion.VERSION_16
     else -> JavaVersion.VERSION_25
