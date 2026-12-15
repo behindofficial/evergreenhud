@@ -100,7 +100,10 @@ dependencies {
     testImplementation("org.junit.jupiter:junit-jupiter:${sc.properties.get<String>("deps.junit")}")
     testImplementation("net.fabricmc:fabric-loader-junit:$loaderversion")
 
-    errorprone("com.google.errorprone:error_prone_core:${sc.properties.get<String>("deps.errorprone")}")
+    // Error Prone's javac plugin needs a JDK 21+ runtime; skip it on the Java 17 node
+    if (requiredJava != JavaVersion.VERSION_17) {
+        errorprone("com.google.errorprone:error_prone_core:${sc.properties.get<String>("deps.errorprone")}")
+    }
 }
 
 tasks.withType<JavaCompile>().configureEach {
