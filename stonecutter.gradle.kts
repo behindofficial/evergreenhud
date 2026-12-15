@@ -37,6 +37,30 @@ stonecutter parameters {
             replace("com.mojang.renderpearl.api.textures", "com.mojang.blaze3d.textures")
             replace("com.mojang.renderpearl.api.GpuFormat", "com.mojang.blaze3d.GpuFormat")
         }
+
+        // ResourceLocation factory helpers only exist from 1.21.2; older versions use constructors
+        string(eval(current.version, "< 1.21.2", "> 1.8.9")) {
+            replace("ResourceLocation.withDefaultNamespace(", "ResourceLocation(")
+            replace("ResourceLocation.fromNamespaceAndPath(", "ResourceLocation(")
+            replace("Identifier.withDefaultNamespace(", "Identifier(")
+            replace("Identifier.fromNamespaceAndPath(", "Identifier(")
+        }
+
+        // MobEffectInstance/PotionUtils take raw effects (not Holders) before 1.20.5
+        string(eval(current.version, "< 1.20.5", "> 1.8.9")) {
+            replace(".effect.value()", ".effect")
+            replace("getKey(potion.value())", "getKey(potion)")
+            replace("MobEffectInstance(registry.wrapAsHolder(effect),", "MobEffectInstance(effect,")
+            replace(
+                "PotionUtils.setPotion(ItemStack(item), BuiltInRegistries.POTION.wrapAsHolder(potion))",
+                "PotionUtils.setPotion(ItemStack(item), potion)"
+            )
+            replace(
+                "BuiltInRegistries.MOB_EFFECT.map { BuiltInRegistries.MOB_EFFECT.wrapAsHolder(it) }",
+                "BuiltInRegistries.MOB_EFFECT.map { it }"
+            )
+            replace("private fun example(effect: Holder<MobEffect>,", "private fun example(effect: MobEffect,")
+        }
     }
 }
 

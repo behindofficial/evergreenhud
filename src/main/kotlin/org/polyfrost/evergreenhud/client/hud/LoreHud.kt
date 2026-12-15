@@ -135,14 +135,14 @@ class LoreHud : SpacedTextHud(
         //?} elif > 1.8.9 {
         /*val display = tag?.getCompound("display") ?: return
         val lore = display.getList("Lore", 8)
-        for (i in 0 until lore.size()) {
+        for (i in 0 until lore.size) {
             val line = Component.Serializer.fromJson(lore.getString(i)) ?: continue
             consumer(line.toTextRuns())
         }
         *///?} else {
         /*val display = nbt?.getCompound("display") ?: return
         val lore = display.getList("Lore", 8)
-        for (i in 0 until lore.size()) {
+        for (i in 0 until lore.size) {
             consumer(Component.fromLegacy(lore.getString(i)).toTextRuns())
         }
         *///?}

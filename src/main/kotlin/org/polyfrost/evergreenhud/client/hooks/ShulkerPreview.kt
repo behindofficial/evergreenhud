@@ -25,7 +25,7 @@ fun ItemStack.shulkerContents(): NonNullList<ItemStack> =
         //?} else {
         /*val tag = tag?.getCompound("BlockEntityTag") ?: return@also
         val items = tag.getList("Items", 10)
-        for (i in 0 until items.size()) {
+        for (i in 0 until items.size) {
             val itemTag = items.getCompound(i)
             val slot = itemTag.getByte("Slot").toInt()
             if (slot in 0 until SHULKER_SLOTS) out[slot] = ItemStack.of(itemTag)
