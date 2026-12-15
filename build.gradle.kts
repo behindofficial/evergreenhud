@@ -98,7 +98,7 @@ dependencies {
     testImplementation("org.junit.jupiter:junit-jupiter:${sc.properties.get<String>("deps.junit")}")
     testImplementation("net.fabricmc:fabric-loader-junit:$loaderversion")
 
-    errorprone("com.google.errorprone:error_prone_core:${sc.properties.get<String>("deps.errorprone")}")
+    // Error Prone removed: its javac plugin needs a JDK 21+ runtime, breaking the Java 17 toolchain
 }
 
 tasks.withType<JavaCompile>().configureEach {
