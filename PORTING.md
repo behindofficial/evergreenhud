@@ -16,9 +16,9 @@ The port was written source-only: **nothing was built** (no Gradle run).
   Java-17 line), Fabric API **0.97.0+1.20.4**, and the local dependency pins
   `deps.oneconfig = "1.11.3"` / `deps.polycompose = "3.1.7"` pointing at the sibling
   `../oneconfig` and `../polycompose` builds (publish both to Maven Local first).
-- Java target: the build already maps 1.20.4 (`>=1.18`, `<1.20.5`) to **Java 17**, so
-  the toolchain and the `JAVA_17` mixin level follow automatically. Error Prone checks
-  are skipped on the 17 toolchain (Error Prone needs a JDK 21+ javac).
+- Java target **21** for this node (retargeted during the first CI builds):
+  OneConfig's `design-ui` 0.1.0 is Java 21 bytecode, so a Java 17 target cannot
+  link it. 1.20.4 runs fine on a Java 21 JVM.
 - FLK is not a direct dependency here (OneConfig declares it), so no FLK pin needed;
   at launch confirm FLK `1.14.4+kotlin.2.5.0` declares 1.20.4 (see ../README.md).
 
@@ -58,8 +58,8 @@ branches shared with 1.21.1.
 
 1. Publish `../polycompose` (:1.20.4-fabric:publishToMavenLocal), then
    `../oneconfig` (:minecraft:1.20.4-fabric:publishToMavenLocal).
-2. `./gradlew ":1.20.4:build"` (JDK 21+ for Gradle; node targets Java 17 via the
-   Adoptium toolchain). Stonecutter node name may be `1.20.4-fabric` depending on
+2. `./gradlew ":1.20.4:build"` (JDK 25 for the Gradle daemon in CI; node targets
+   Java 21 via the Adoptium toolchain). Stonecutter node name may be `1.20.4-fabric` depending on
    the loom-back-compat version in use — check `./gradlew projects`.
 3. Pins Loader `0.16.10` / Fabric API `0.97.0+1.20.4` are era-correct best pins —
    confirm they resolve; bump patch versions if Maven says no.
