@@ -1,5 +1,4 @@
 import dev.detekt.gradle.Detekt
-import net.ltgt.gradle.errorprone.errorprone
 import net.ornithemc.ploceus.api.PloceusGradleExtensionApi
 import org.gradle.api.tasks.testing.logging.TestExceptionFormat
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
@@ -14,7 +13,6 @@ plugins {
     id("org.jetbrains.compose") version "1.11.1"
     id("me.modmuss50.mod-publish-plugin") version "2.2.0"
     id("dev.detekt") version "2.0.0-alpha.6"
-    id("net.ltgt.errorprone") version "5.1.1"
 }
 
 val modid: String = sc.properties["mod.id"]
@@ -104,18 +102,7 @@ dependencies {
 }
 
 tasks.withType<JavaCompile>().configureEach {
-    // Error Prone needs a JDK 21+ javac; the 1.20.4 node compiles with a Java 17 toolchain,
-    // so its checks (and the -Xplugin compiler arg the plugin adds) are dropped there.
-    if (requiredJava != JavaVersion.VERSION_17) {
-        options.errorprone {
-            disableAllChecks = true
-            error("UnnecessarilyFullyQualified")
-        }
-    } else {
-        doFirst {
-            options.compilerArgs.removeAll { it.startsWith("-Xplugin:ErrorProne") }
-        }
-    }
+    // Error Prone removed (see dependencies): its javac plugin breaks the Java 17 toolchain
 }
 
 // the enabled Detekt rules need type resolution, which only the per-compilation tasks have
